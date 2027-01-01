@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html data-page-node-id="3L849q2BhJkUH2DEjZxodF" lang="zh-CN"><head data-page-node-id="7w8WuZ68f12eqENFWwdPbS">
+  <meta data-page-node-id="FPtzVcHFu1pfQu6Gf1SkHC" charset="UTF-8">
+  <meta data-page-node-id="AyGOuS48wtVryE8I67njAo" name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta data-page-node-id="ycPv3CyOZ0quyWKOoG1Eff" name="description" content="《班干部模拟器》——一款使用 Godot 4 制作的校园职位生存模拟游戏。从组长做起，在老师、同学、成绩与声望之间走钢丝。">
+  <meta data-page-node-id="wEXz8pUIDXthErvEFpi1Nv" name="theme-color" content="#F7F2E8">
+  <title data-page-node-id="mP1eCjl2uXB6Xv00VItR8D" data-pnid-children="wizTAzMa1pNjpFVfjppizc">班干部模拟器 · 校园职位生存模拟</title>
+  <link data-page-node-id="kVdWVXM1ANv1UFCku6gnzo" rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link data-page-node-id="xr53mHtlA4Xnz9RC3jB1NN" rel="stylesheet" href="styles.css">
+</head>
+<body data-page-node-id="3qkWrbC1lthuhpD20bnJF6">
+  <a data-page-node-id="zR2CXBMlYWnQe08M6OmXar" class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg data-page-node-id="Ey8LcYpHHlbkKAC9LpqXMt" class="svg-sprite" aria-hidden="true">
+    <symbol data-page-node-id="iUYApCPFKGM25b7K1eDBI6" id="i-arrow" viewBox="0 0 24 24"><path data-page-node-id="7UtzKuZo2h6gl3xvZG4IcB" d="M5 12h14M13 6l6 6-6 6"></path></symbol>
+    <symbol data-page-node-id="LRMHGWktLTSmDffsAdz8eC" id="i-play" viewBox="0 0 24 24"><path data-page-node-id="FFmhv4g1TqBM3Eki1RlMzj" d="M8 5l11 7-11 7V5z"></path></symbol>
+    <symbol data-page-node-id="tpt09OC0lnTDZGMdr6p7sn" id="i-balance" viewBox="0 0 24 24"><path data-page-node-id="lwQPIOzaPwqKLF999x4HhA" d="M12 3v18M5 21h14M4 7h16M7 7l-4 7h8L7 7zm10 0l-4 7h8l-4-7z"></path></symbol>
+    <symbol data-page-node-id="pJMu6FEuq4GDnZFz6iOWfd" id="i-shield" viewBox="0 0 24 24"><path data-page-node-id="7epIRmvLFHZo6zfDNjdPdv" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path></symbol>
+    <symbol data-page-node-id="l9lKDuxBauBwioQ1uBsRuy" id="i-swords" viewBox="0 0 24 24"><path data-page-node-id="9hIT4dxOmmkfxyh8cMvvCD" d="M4 4l16 16M20 4L4 20M4 4h5M4 4v5M20 4h-5M20 4v5"></path></symbol>
+    <symbol data-page-node-id="R2TyeqXmpPRPRX76uNAhfi" id="i-users" viewBox="0 0 24 24"><circle data-page-node-id="dJpUwKsw5CqnFeQNXU1icy" cx="9" cy="8" r="3"></circle><path data-page-node-id="sF7jN6FXLZDBjsMhOeg2z3" d="M3 20v-2a6 6 0 0112 0v2M16 4.5a3 3 0 010 7M18 14a5 5 0 013 4.5V20"></path></symbol>
+    <symbol data-page-node-id="Aw9kzlcajHgXkozGRvQ7Bs" id="i-save" viewBox="0 0 24 24"><path data-page-node-id="kWFvQN9zfaSLFFpwoKDswr" d="M5 3h12l4 4v14H3V3h2zM7 3v6h8V3M7 21v-7h10v7"></path></symbol>
+    <symbol data-page-node-id="rRGabOKYDyYCxBv9rwmrxr" id="i-code" viewBox="0 0 24 24"><path data-page-node-id="wC0oyfuOimFhhYIkAYHGN4" d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"></path></symbol>
+    <symbol data-page-node-id="BJ0on90A4YlMsZEKIJNDCe" id="i-menu" viewBox="0 0 24 24"><path data-page-node-id="ffuyjZqypWK0rIfnRPaoFH" d="M4 7h16M4 12h16M4 17h16"></path></symbol>
+    <symbol data-page-node-id="ZF6R0If0762iV9muZwjq74" id="i-close" viewBox="0 0 24 24"><path data-page-node-id="1I1meC1uCjC1aZjKq7xwTW" d="M6 6l12 12M18 6L6 18"></path></symbol>
+    <symbol data-page-node-id="FfiGrKwX60TYEd6M8H4MlE" id="i-check" viewBox="0 0 24 24"><path data-page-node-id="KSKAfqHvdhU1He5CEVigDA" d="M5 12l4 4L19 6"></path></symbol>
+    <symbol data-page-node-id="twEMEpvn78bjV1taNEkxhO" id="i-clock" viewBox="0 0 24 24"><circle data-page-node-id="Y02u3nBKhdcFbPfW4FNwSN" cx="12" cy="12" r="9"></circle><path data-page-node-id="BeLFmMIH1WgVWHIA8FWAdL" d="M12 7v5l3 2"></path></symbol>
+    <symbol data-page-node-id="Kpf8sVy6dBT8Ad8Tg4jlWd" id="i-spark" viewBox="0 0 24 24"><path data-page-node-id="7EgrncFT8dRCMZhwHYDeRG" d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"></path></symbol>
+  </svg>
+
+  <header data-page-node-id="0E45VULcly1uyJFZ7s6Yb2" class="site-header" id="site-header">
+    <div data-page-node-id="ZDHdX9LTVuEekNe02BUotW" class="container nav-inner">
+      <a data-page-node-id="5FkCrzhUf5EjvHcEtSUrU6" class="brand" href="#top" aria-label="班干部模拟器首页">
+        <span data-page-node-id="HQyU2U2rDh0v5Dq8aBh9E9" class="logo-crop logo-nav"><img data-page-node-id="vgeFPuiQKN7lbqvRRXKU6D" src="assets/logo.svg" alt="班干部模拟器 Logo"></span>
+      </a>
+
+      <div data-page-node-id="BmIG9nvr0CJ0d8EFJ9H4iU" class="nav-actions">
+        <span data-page-node-id="1OKY4pSDzMwg2LVj7BJwPY" class="version-badge"><span data-page-node-id="MyxCAGYeNlo1PN5tFHPO27" class="pulse-dot"></span>Alpha0.9</span>
+        <a data-page-node-id="qoLOF7h89RtFWYGx9FGxQk" class="btn btn-primary btn-sm nav-play" href="play.html"><svg data-page-node-id="HVAVBeoxWO7wVRCZtAdACQ" class="icon"><use data-page-node-id="z6JAD5D9i5NmXXgeUYn9tA" href="#i-play"></use></svg>游玩</a>
+        <a data-page-node-id="a5WUr8AmF0A0sMzlvaGt3q" class="btn btn-secondary btn-sm nav-cta" href="#choices">演示看看</a>
+        <button data-page-node-id="U3WdvpJ1nSsBhEx7WMI3lk" class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg data-page-node-id="QsvFKYfdnQFJ7WfiG2i4ay" class="icon icon-menu"><use data-page-node-id="q81nK87fcx7pfPQOrZfBwR" href="#i-menu"></use></svg>
+          <svg data-page-node-id="rH7XbT53zeOCI5xQAStKwm" class="icon icon-close"><use data-page-node-id="rqBUA2kaPWuG9U4dJvzrKO" href="#i-close"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav data-page-node-id="MoC9LTCBGoHCZGKK977VCU" class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden="">
+      <a data-page-node-id="B9DwhHhFKQSKPoEDyamEC6" href="#philosophy">玩法精髓</a>
+      <a data-page-node-id="Ikuj8UxSKUOeZEuyE3acPY" href="#choices">两难抉择</a>
+      <a data-page-node-id="NQBCsDkVRplwPxMv9nCsUH" href="#battle">立场对决</a>
+      <a data-page-node-id="GEHhPYAWYDkvHV3bL7V7HG" href="#classmates">班级生态</a>
+      <a data-page-node-id="Epy69aHUcH8MeHoMIwPnbS" href="#progress">开发进度</a><a data-page-node-id="AVrHGMMk1rbDWTnKVj94sT" href="#future">未来规划</a>
+      <div data-page-node-id="JBbMqM2Ee1fLJqJuYUFBWO" class="mobile-nav-actions">
+        <a data-page-node-id="DJQMkMFzNQx7BhsDmsYbu9" class="btn btn-primary" href="play.html">游玩</a>
+        <a data-page-node-id="0XgQwOrllRQUn7WMBryyk5" class="btn btn-secondary" href="#choices">演示看看</a>
+      </div>
+    </nav>
+  </header>
+
+  <nav data-page-node-id="jPotFmdOCIf5onA6G6w0Hx" class="tablet-outline" aria-label="页面快捷大纲">
+    <div data-page-node-id="ny4KsLlR7XyxGJAIrh5XUE" class="tablet-outline-inner">
+      <a data-page-node-id="ERitel0CXBf4pcEItVDcFk" href="#philosophy">玩法精髓</a>
+      <a data-page-node-id="cpyNso54PVLFK4Q6KtNB1Q" href="#choices">两难抉择</a>
+      <a data-page-node-id="9CcKksBJyiueYS8gDe91kj" href="#battle">立场对决</a>
+      <a data-page-node-id="8wcpqhr3DqcjT88xqkTAXZ" href="#classmates">班级生态</a>
+      <a data-page-node-id="E06Cvt2BTDgFZXrR1Adqqu" href="#progress">开发进度</a><a data-page-node-id="TSZ0G8KZeMMIcCkX7ooT28" href="#future">未来规划</a>
+    </div>
+  </nav>
+
+  <div data-page-node-id="7bYDSTlfojxcwmwFJbZOjZ" class="layout-shell">
+    <aside data-page-node-id="fcPY3SAtsGA1i0ZGaM8PnC" class="outline-sidebar" aria-label="页面大纲">
+      <div data-page-node-id="MReePOGgYLXlwofqSfqXoa" class="outline-box">
+        <div data-page-node-id="FupNbZu6ESbio5HTNB24ar" class="outline-head">
+          <span data-page-node-id="IUKpUIY00sT8oym9s6RvIO" class="outline-kicker">内容大纲</span>
+          <span data-page-node-id="FAGuHoHGCj35L9XFGASQGQ" class="outline-count">4 章</span>
+        </div>
+        <nav data-page-node-id="iP6V9RCR0CyCPpMLFtBt5h" class="outline-nav" aria-label="章节大纲">
+          <a data-page-node-id="SQc1gWE9JBNJzWmn6Fl0JP" href="#philosophy"><span data-page-node-id="EUTNcOLQAIHkr8uC0PQTNS" class="outline-num">01</span><span data-page-node-id="ujLOyBpKw1tdthQrgfZn4n">玩法精髓</span></a>
+          <a data-page-node-id="QFzXFZQp7zKoEIJ6g6Lqfp" href="#choices"><span data-page-node-id="whTHGjAIkSXo0jFbGBRVUC" class="outline-num">02</span><span data-page-node-id="YfzFyYgo47EnQLxzFmyK1G">两难抉择</span></a>
+          <a data-page-node-id="N6t1FlQcBoBqXqEquuwu7I" href="#battle"><span data-page-node-id="0LFwII2tfotPvq1YynVY2E" class="outline-num">03</span><span data-page-node-id="efQT9NWm1RKS80P4Z37gsI">立场对决</span></a>
+          <a data-page-node-id="UUGwWKBrwuIRjoruVHroTo" href="#classmates"><span data-page-node-id="nz1MR0jPbguheUJIOABMNu" class="outline-num">04</span><span data-page-node-id="3FP51lozAxCDk0yhPrsrT8">班级生态</span></a>
+        </nav>
+        <a data-page-node-id="DmqLgSuGlzfFkKUbjABVR4" class="outline-extra" href="#progress">
+          <span data-page-node-id="Up6HeDv0A1EXRO60eUZIwA">开发进度档案</span>
+          <svg data-page-node-id="wX5Iv7p1oU4EijeiAarC1d" class="icon"><use data-page-node-id="DeHFJoJhsnkyrDniKDC8Zf" href="#i-arrow"></use></svg>
+        </a>
+        <a data-page-node-id="Wkk2d6Sk8Smqfid5G9gql6" class="outline-extra" href="#future"><span data-page-node-id="huNp5CAPatXVtopNEXjRO7">未来规划</span><svg data-page-node-id="OPvS1a2LDG1MueAXdQD7lR" class="icon"><use data-page-node-id="02Br2As9STaUuCcf4MNFcL" href="#i-arrow"></use></svg></a>
+      </div>
+    </aside>
+
+    <div data-page-node-id="sUNQNz18gIPGIEH6qXfKYB" class="outline-main">
+      <main data-page-node-id="3DOLkNpm3Ofo93pYPUkZzu" id="main">
+        <section data-page-node-id="S5qedHTcXmexUjCTDYtq3l" class="hero" id="top">
+          <div data-page-node-id="7tkc2iHDaqTMTCoKQ6M1ck" class="hero-grid-bg" aria-hidden="true"></div>
+          <div data-page-node-id="o1eQdBaE5oYr83j7XUniAZ" class="container hero-grid">
+            <div data-page-node-id="I4AZSJxpMhtHKGpzmsb04t" class="hero-copy reveal">
+              <div data-page-node-id="JzyOwUDmQwJkcCkEaxCNzT" class="eyebrow"><span data-page-node-id="subwluF5cwPomJvZcfhEX9" class="red-pencil-dot"></span>GODOT 4.7 · 校园职位生存模拟</div>
+              <div data-page-node-id="xQM1XUBkoXued3qg3jPZAY" class="hero-logo-wrap">
+                <span data-page-node-id="OyZujFd9zgPHsYiEe0bixq" class="logo-crop logo-hero"><img data-page-node-id="RBnOEGidEMxAG6GTbfvSij" src="assets/logo.svg" alt="班干部模拟器"></span>
+              </div>
+              <h1 data-page-node-id="Lm6oY1mtzyzb0fGfVjEDSt">从组长做起，<br data-page-node-id="jdjgGVAuscTGI529j9APX7">在老师与同学之间<span data-page-node-id="2plJEwmfpShN8rUPQbmyrq" class="marker-underline">走钢丝。</span></h1>
+              <p data-page-node-id="2PKaae32q9eDxmgH2BGjXA" class="hero-lead">没有永远稳赚的选择，只有“你愿意失去什么”。靠每日抉择、每周冲突与学期选举积累声望，在 40 人的班级江湖里一路爬上大班长。</p>
+              <div data-page-node-id="ijW3Ezg5u6v9S0AXqHySX4" class="hero-play-row">
+                <a data-page-node-id="jibtlaaHtAZXvA0c1ci7Nr" class="btn btn-primary btn-lg hero-play-btn" href="play.html"><svg data-page-node-id="J21Y2e0VVZhsaVG3rwRgtB" class="icon"><use data-page-node-id="WfD7kA3Q0d04AjsV8jxH0I" href="#i-play"></use></svg>游玩<svg data-page-node-id="vEPXwSMNObm83LsoHE1xQJ" class="icon"><use data-page-node-id="Lox9XNrBNsQ48yqKdDW43G" href="#i-arrow"></use></svg></a>
+              </div>
+              <div data-page-node-id="Ak7a6I2TRI2PHGwYMrRtva" class="hero-actions">
+                <a data-page-node-id="yqGpG8tGCUvPAKj3yA39OD" class="btn btn-secondary btn-lg" href="#choices">演示看看</a>
+                <a data-page-node-id="NngIDn2Su4VJnrbLgdgt8v" class="btn btn-ghost btn-lg" href="#progress">查看开发档案<svg data-page-node-id="HgQ7jN83YK87atIHtK493a" class="icon"><use data-page-node-id="bPj7b1v93QA4XH8EIuQTSg" href="#i-arrow"></use></svg></a>
+              </div>
+              <div data-page-node-id="tKB5GK2KBGAvXfLBu9IPi9" class="hero-meta" aria-label="游戏平台与状态">
+                <span data-page-node-id="CvNlYJPR3NyWbIg4K7yRIY">PC (Windows) 优先</span><i data-page-node-id="8wTrvC0FAz2JL90VmPKGrV"></i><span data-page-node-id="Cs9nMlXFesNKQ1pTIfNfp3">Web 网页端</span><i data-page-node-id="MQf2pvIGG9BOf5jeo09GDl"></i><span data-page-node-id="MT8vTTYAGs5y9I8d1bWEag">Android 规划中</span>
+              </div>
+            </div>
+
+            <div data-page-node-id="5vqgYVB0JCPgFiZ7uQsIXP" class="hero-stage-wrap reveal delay-1">
+              <div data-page-node-id="z2ptS9kSXMAEQxD93mR6PA" class="paper-note note-top" aria-hidden="true">第 2 周 · 本周目标：竞选组长</div>
+              <div data-page-node-id="kTeDE0CcCxFystRCupHY2T" class="game-window">
+                <div data-page-node-id="6CqUzBiP21wZGzEBAl75sy" class="window-bar">
+                  <div data-page-node-id="33KAI98g8DSWvjd6eoVp7y" class="window-dots" aria-hidden="true"><span data-page-node-id="nLvNQPsw6nsl7YJwfMLtmI"></span><span data-page-node-id="ciaHtJfZYtmLQZJytOPhYf"></span><span data-page-node-id="4usN3FtNBFFMKCsQjx5Y50"></span></div>
+                  <span data-page-node-id="DdyfM4MhXfgRpDEvedMRNo" class="window-title">res://scenes/Main.tscn</span>
+                  <div data-page-node-id="cqJVd46aalXMGN199WG8Rv" class="scene-switch" role="group" aria-label="对话模式预览">
+                    <button data-page-node-id="SHHESAV9Ccq3rgUkB4acB5" type="button" class="scene-mode active" data-mode="normal" aria-pressed="true">普通事件</button>
+                    <button data-page-node-id="wL9WFEJCCkKMKvShLcAVHt" type="button" class="scene-mode" data-mode="dialogue" aria-pressed="false">沉浸对话</button>
+                  </div>
+                </div>
+
+                <div data-page-node-id="JhqL2r69ZqJid83E9Zz8s4" class="game-scene">
+                  <img data-page-node-id="PgI94rcadEUfckBJuMMl30" class="scene-bg" src="assets/room/classroom.png" alt="明亮的教室场景">
+                  <div data-page-node-id="pK6YLzD9vAk6zeAOD5BPGl" class="hud-bar">
+                    <div data-page-node-id="u8lKHuPnGAmsqZY7TnbVs9" class="hud-time"><strong data-page-node-id="b1Hcy2Afq0rPOK3G5yXusM">第 2 周</strong><span data-page-node-id="yKfuXlSH4VMd1dnggwnmS9">周三 · 上午</span></div>
+                    <div data-page-node-id="wssl9B7kdbiK8bM99cAOD6" class="hud-mini-stats">
+                      <span data-page-node-id="VREAHxje9dE2zreZGkiEqZ">好感 <b data-page-node-id="sNeO25qqnuFDC5ynanBHYV">40</b></span>
+                      <span data-page-node-id="ZRGQRWVfWXi1nKuHahtSH0">成绩 <b data-page-node-id="kO0TLGDvw92yxWndW25sJp">60</b></span>
+                      <span data-page-node-id="wx9JLm936CCxdh8Da2zWws">声望 <b data-page-node-id="z2xZC1HYHqkCzOPI8jEPoy" class="rep-pill">20</b></span>
+                    </div>
+                  </div>
+
+                  <div data-page-node-id="IPAmbiAjQjTA4TFDmC31mn" class="stage-character">
+                    <img data-page-node-id="2nH4LSreLAJcqa5Hdfn3W6" id="hero-portrait" src="assets/portraits/classmate1-1.png" alt="同学立绘">
+                    <span data-page-node-id="P8F93bsNodCBtygYN1WUEv" class="character-bubble" id="hero-bubble">早读纪律，记还是不记？</span>
+                  </div>
+
+                  <div data-page-node-id="1xrxGQyNDXofq51CAeXmk5" class="event-layer" id="hero-normal-layer">
+                    <div data-page-node-id="2lBKzlWXsECoPUi7Dek0tm" class="event-card-mini">
+                      <span data-page-node-id="YKuGVOHZ6c2554Ac3qkIxK" class="event-tag">班级日常 · 普通事件</span>
+                      <h3 data-page-node-id="E8bWr2UgQWOePtURXuMkoa">走廊里的“小报告”</h3>
+                      <p data-page-node-id="TW7L5risyGoPq43h8lEuYI">纪律委员看见挚友在早读课上传纸条。对方看见了你手里的值日表，正朝你使眼色。</p>
+                      <div data-page-node-id="GlHABYNGkkQBg38Ty0urY6" class="mini-option-row">
+                        <span data-page-node-id="g9o43xnGbFfNsgMc0FOKnB">如实记录名字</span><span data-page-node-id="gXFruvtSwohNtmiE56SRht">当没看见</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div data-page-node-id="i0CfGETjhcfgl8TmdtEleQ" class="dialogic-layer" id="hero-dialogue-layer" hidden="">
+                    <div data-page-node-id="kWvnDPTzu6XAw7tyrMsIx8" class="dialogic-name">值日组长 <span data-page-node-id="ZtYKZmfqjEEiNepCATKsx4">沉浸对话 · Dialogic 2</span></div>
+                    <div data-page-node-id="XaHbQ3TL491IiIHG4KiGVN" class="dialogic-box">
+                      <p data-page-node-id="6VtWKz6nG9fOiwvKRwAHz6">“就这一次……你要是记了，下周分组我可没法帮你说话了。”</p>
+                      <div data-page-node-id="1DBs180QphcVOtDdhSq6zX" class="dialogic-choices">
+                        <span data-page-node-id="wYtwAmquij5emS3el7Jxua">“规矩就是规矩。”（翻开值日表）</span>
+                        <span data-page-node-id="DFiakiMc69xeLVNks9UBTC">“下不为例。”（合上值日表）</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div data-page-node-id="HOkP7y6lmPdVTBM9wwaH3o" class="window-footer">
+                  <span data-page-node-id="RJEZDXiGqzE8XQBENOqML6"><svg data-page-node-id="BFxC8a3nwNrt3DkCm8dj5n" class="icon"><use data-page-node-id="HngNI6D5zGXejN8899OEfd" href="#i-check"></use></svg>开屏 → 主循环 → 事件 → 对决 → 结算 → 存档，全流程已打通</span>
+                  <span data-page-node-id="LXnNBg2AzzuLyAit2mKRxp" class="mono">Alpha0.9</span>
+                </div>
+              </div>
+              <div data-page-node-id="bSzBzlN5QZaHzzSDoq9cuY" class="paper-note note-bottom" aria-hidden="true"><span data-page-node-id="EoqH1x3sJ0jGwnpfvHqpzW" class="tape"></span>Alpha0.9：纸片风战斗 + 自定义包 + 选项页</div>
+            </div>
+          </div>
+
+          <div data-page-node-id="934HSV3q3EZXQsypkLt9Xa" class="container stat-strip-wrap reveal">
+            <div data-page-node-id="uDGE9epAw68e6i6PrjcmGm" class="stat-strip">
+              <div data-page-node-id="zUBJlte7gzXtzy9SnnnxFY" class="strip-item"><strong data-page-node-id="7CwBPED3wnNiODgcH9nwKG">40</strong><div data-page-node-id="jPEDpQfGgpUVqlcK2HHokl"><b data-page-node-id="Dd9QrJLku1lwoDStsv5nRV">人固定班级编制</b><span data-page-node-id="2CRWXWUONPnjRXFIB5FZRB">职位与名额动态流动</span></div></div>
+              <div data-page-node-id="DwEW2OC8ogFDJIHuM9JCBr" class="strip-item"><strong data-page-node-id="U9AnbcRJRwn4g04Cw2Yj3F">14</strong><div data-page-node-id="qXH9zm6Bh389stKCFCkXI4"><b data-page-node-id="fzCTsHkq6roladiWawmkHR">类职位配置条目</b><span data-page-node-id="Tg0xlRhTyzYsPtS6xBhBeT">从差生一路到大班长</span></div></div>
+              <div data-page-node-id="pM17Bd19ATkSms9S3fH9lT" class="strip-item"><strong data-page-node-id="HeBARslfxFinDHcBFJ4PBi">5</strong><div data-page-node-id="l5pNFpkfNfRkCMW5M0tW85"><b data-page-node-id="kxhRAev2kd0pMuY0HoFNvT">条核心数值</b><span data-page-node-id="pX73Wm9qiAjM6tiKIylJWD">0–100 分制，60 为及格线</span></div></div>
+              <div data-page-node-id="rTOZvP5K501OwzEahdWofP" class="strip-item"><strong data-page-node-id="HQWt2JHTzjHdOqQ5WDtE1U">8</strong><div data-page-node-id="OLWicjRJZ0ekm5pCVoH2Xv"><b data-page-node-id="CFUDadDRXOaB67EJcPEiMu">种隐藏标记</b><span data-page-node-id="rGDf3rQ88QZdDiCeiWzGF7">在 1–3 周后延迟反噬</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section data-page-node-id="3LArr6KmXHpQYkWHHqDcXj" class="section" id="philosophy">
+          <div data-page-node-id="O3eDmo7247pYkb5vLrSllo" class="container">
+            <div data-page-node-id="3jjHguCDjglrEVKbgPYnIB" class="section-heading reveal">
+              <div data-page-node-id="VDG4CrdwbECmLjYlQyknZP">
+                <span data-page-node-id="8Ig2uyDVUvAHhimac9Tp1A" class="section-kicker">01 · 玩法精髓</span>
+                <h2 data-page-node-id="9jLGPOA2JAF8I7CvlI0jYK">不是“管人很爽”，<br data-page-node-id="pPnI8BBKD97dzZe3sR380E">而是每个选择都要付出代价。</h2>
+              </div>
+              <p data-page-node-id="gZOnRhOlKuk8V3DiwcisBF">代价不对称、信息不完整、后果会延迟。你以为自己只是在处理一张纸条，三周后它可能变成选票、孤立，或一次降职。</p>
+            </div>
+
+            <div data-page-node-id="cH4itAjQSwtggjfOFRn4KQ" class="pillar-grid">
+              <article data-page-node-id="64Vv7Gdl8HMRw3ZkrxuYTF" class="pillar-card paper-card reveal">
+                <div data-page-node-id="rH1cMVmfFREYTzMBUHYHmG" class="pillar-top"><span data-page-node-id="XOAChGFyiKs3AmXKCpKMAs" class="icon-box blue"><svg data-page-node-id="SmRdVSFWPux7lslmuj7yJn" class="icon"><use data-page-node-id="XfLGT3LV8Utr0oXc0I54i1" href="#i-balance"></use></svg></span><span data-page-node-id="P7h81RkQjGyBdzHILwfE5J" class="card-index">01</span></div>
+                <h3 data-page-node-id="gEOglpCSqQ1gHFpynttdJw">代价不对称</h3>
+                <p data-page-node-id="bnJnqRlzVrEqFziVL9lB43">告发挚友：老师信任 <em data-page-node-id="VyBTm6QWUN3PMnHpcSmmH4" class="up">+10</em>、同学好感 <em data-page-node-id="gI2OnwcfKMlIy8Fl1Gzetg" class="down">-15</em>；包庇挚友：同学好感 <em data-page-node-id="GLXPxHJQDEo6vKwC93JK4F" class="up">+10</em>、老师信任 <em data-page-node-id="GMWXGErteEFQp8h8SOnCjF" class="down">-5</em>，但埋下“包庇”标记。</p>
+                <div data-page-node-id="YlFG85mnG6mEWA5433SEsb" class="paper-quote">没有纯赚选项，每条路至少失去一点什么。</div>
+              </article>
+
+              <article data-page-node-id="dCKEZ1RgI2SMz0M5BBJZwz" class="pillar-card paper-card reveal delay-1">
+                <div data-page-node-id="siMZhCTcGXLY4oi2OlF0cs" class="pillar-top"><span data-page-node-id="YCBKPC8V9B2Txnv2iHZqVm" class="icon-box amber"><svg data-page-node-id="L52Fcm2NZaTx8Xrq7HesHr" class="icon"><use data-page-node-id="HrlvnmKmEnc2qlwmwiOGfk" href="#i-clock"></use></svg></span><span data-page-node-id="948PBWbCcfIHRCUqMlBdBq" class="card-index">02</span></div>
+                <h3 data-page-node-id="alU98YABfotjQR6zyjcWP0">延迟后果与隐藏标记</h3>
+                <p data-page-node-id="Z69pBvqvajmkUganFNs6Mz">8 种不直接公开的 Buff 标记——从「替人背过锅」到「考试作弊目击」——在后续事件中悄悄改变判定与选择。</p>
+                <div data-page-node-id="a2wrOmf6oPJbeotI5YZK12" class="tag-cloud">
+                  <span data-page-node-id="jINCWtVsw0Yb6N9UMC909v">包庇过挚友</span><span data-page-node-id="W4rMhzPEAkwxmpaiCRc1bF">替人背过锅</span><span data-page-node-id="PniwwYnkBKL02TbS2l7pBg">搬老师压过人</span><span data-page-node-id="l5mNgMJQPAIqyiSRZv6Yas">考试作弊目击</span>
+                </div>
+              </article>
+
+              <article data-page-node-id="OLkfT7sCNitzhzsfNCYha1" class="pillar-card paper-card reveal delay-2">
+                <div data-page-node-id="Ty1yOEBJLoWWhtOgtFttWD" class="pillar-top"><span data-page-node-id="1GaCvy8zKSBsrVb4Ywcdcv" class="icon-box red"><svg data-page-node-id="G9MEgjoUJYFS1eKo92sEoN" class="icon"><use data-page-node-id="8DZ0VUb9m3ctIP7ugyCpyI" href="#i-spark"></use></svg></span><span data-page-node-id="3bo7DwBa4CKTI6d6AN9U5M" class="card-index">03</span></div>
+                <h3 data-page-node-id="aGe5megfULkpS2WXdQQ5tT">反向压力，讨好两边都难</h3>
+                <p data-page-node-id="KXSJhvE5DEhYzX3U3uARUX">和同学走太近，老师怀疑你管不住班；太讨老师欢心，同学又觉得你是“眼线”。真正的平衡是两边都保不住。</p>
+                <div data-page-node-id="6baT2RllEQKABPIFoAC8XB" class="pressure-bars">
+                  <div data-page-node-id="eK7v4keMdqxJkIBhhTEdXf"><span data-page-node-id="dBlhcMVwSlYyJFYDU9FYra">同学好感 ≥ 80</span><b data-page-node-id="PkoiAgSVCFwAILIaajuARH">老师警觉</b></div>
+                  <div data-page-node-id="uAuhLVYVJ6tuT3V3BGJGlL"><span data-page-node-id="EPr512lSnzoTwispa8j632">老师信任 ≥ 80</span><b data-page-node-id="Pfx0WTTd9XAIOlSC4y1uwh">同学猜忌</b></div>
+                </div>
+              </article>
+            </div>
+
+            <div data-page-node-id="umJlTAx9cDm45EqKnEGOAg" class="balance-lab paper-card reveal" aria-label="师生信任平衡演示">
+              <div data-page-node-id="3zaHvSw1Ndg7tkJ4tu0EdK" class="balance-intro">
+                <span data-page-node-id="3tBn87Qn31Vhsv4PdIrhOU" class="mini-label">互动小实验 · 反向压力</span>
+                <h3 data-page-node-id="bhA6ivy4YklGnHiSbNtJ4G">试着让两边都满意，看看会发生什么</h3>
+                <p data-page-node-id="zIz2YvkxaiJeN9TrmD5tt7">拖动滑杆调整你的处事倾向。总老师信任 =（语文好感 + 数学好感）÷ 2。</p>
+                <div data-page-node-id="6KvuabOD8Rw9qZtXzggK5d" class="balance-controls">
+                  <label data-page-node-id="bnjU8BTttNH0opDFWKlOG8" for="balance-slider">向老师靠拢程度 <output data-page-node-id="Kkk42MLE7Gx2tovhYNf5cg" id="balance-output" for="balance-slider">50%</output></label>
+                  <input data-page-node-id="wuQ5xcmeitI9wClSx65KrY" type="range" id="balance-slider" min="0" max="100" value="50">
+                  <div data-page-node-id="W02DuUTisBSjOkeYEMPhPh" class="range-ends"><span data-page-node-id="bYxTEt4DHm4zUI6OOjtWfo">← 偏向同学</span><span data-page-node-id="DAR9FTOsqVPNGyVmWuoFkf">偏向老师 →</span></div>
+                </div>
+              </div>
+              <div data-page-node-id="sejthQrPmSWmTWEqVi2YYm" class="balance-readout">
+                <div data-page-node-id="VmCMD2KxxBenTExw8atOkx" class="meter-block">
+                  <div data-page-node-id="dbET1DID7gaiCbx8eMo0Zj" class="meter-head"><span data-page-node-id="dAiVajqdUt6u9QMYMk2jPy">同学好感</span><strong data-page-node-id="DtCGVts0Ec0BAzLV4GQyXB" id="balance-peer-val">50</strong></div>
+                  <div data-page-node-id="RiwjPAukFg0SFhFq1WaTlD" class="stat-track"><div data-page-node-id="NIUd9e2WR7lYBnposqX9ZQ" class="stat-fill peer" id="balance-peer-bar" style="width:50%"></div><i data-page-node-id="Go7GDIbLDDqfdBJCxfHbfA" class="pass-tick"></i></div>
+                </div>
+                <div data-page-node-id="ssa27E9DvMQBXdsa1fkBjJ" class="meter-block">
+                  <div data-page-node-id="Cn2xBu7CvDvrFiPEiMk4xW" class="meter-head"><span data-page-node-id="odCiA2EwgsgtsFxxmoDpvi">总老师信任</span><strong data-page-node-id="Ach0iECSSCST2biKoZFRFI" id="balance-teacher-val">50</strong></div>
+                  <div data-page-node-id="cFvZcyOk7HoDBBoXrfWPFB" class="stat-track"><div data-page-node-id="MtNvIu5NjL4daCpqLdhDNk" class="stat-fill teacher" id="balance-teacher-bar" style="width:50%"></div><i data-page-node-id="rqmWRHhKWScYopcn1C6kXt" class="pass-tick"></i></div>
+                </div>
+                <div data-page-node-id="KEPZbNZ8lKHLn8hOGiEFLW" class="balance-verdict neutral" id="balance-verdict" aria-live="polite">暂时相安无事——但真正的班级里，从来没有这么巧的 50:50。</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section data-page-node-id="XgvCGGnLzXvfLzBy7nI05a" class="section section-tinted" id="choices">
+          <div data-page-node-id="0xNYVZq0sEGnwFNAgfEeUf" class="container">
+            <div data-page-node-id="zx6oHqA8CGe3aCNrEGAYEm" class="section-heading reveal">
+              <div data-page-node-id="KIi3sw5jOWPzXC9O4KDkxh">
+                <span data-page-node-id="tvLbQQGK1IA60N8waGwFeb" class="section-kicker">02 · 可交互演示</span>
+                <h2 data-page-node-id="yaGn8SlimK1jnZ7J30do0B">轮到你了，值日组长。</h2>
+              </div>
+              <p data-page-node-id="H8cyL9ew8tlywlrsV4ubjc">下面是按游戏“五维数值 + Dialogic 纸片风对话”还原的网页小演示。每次选择都会立刻结算数值，并可能埋下一颗延迟引爆的雷。</p>
+            </div>
+
+            <div data-page-node-id="ik9HEVk2hROKQB8HQAp2ZY" class="dilemma-lab paper-card reveal">
+              <div data-page-node-id="ChqVs1cMz6Yfz7POvtl293" class="scenario-tabs" role="tablist" aria-label="选择事件场景">
+                <button data-page-node-id="BNOOTyaJ86AEgKnUGHEtYI" type="button" class="scenario-tab active" role="tab" aria-selected="true" data-scenario="note">01 · 早读纸条</button>
+                <button data-page-node-id="uoCmXqXCiw9be4gjMwLwYC" type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="exam">02 · 小测风波</button>
+                <button data-page-node-id="6ZjPoRJxv3ShGMohISHbU1" type="button" class="scenario-tab" role="tab" aria-selected="false" data-scenario="lunch">03 · 食堂插队</button>
+              </div>
+
+              <div data-page-node-id="5evt18K93n64frxuSmCoiU" class="lab-hud">
+                <div data-page-node-id="nL22QWXSJnIWff8KUMbUMB" class="lab-hud-title"><span data-page-node-id="Dm17doJ8JcWBhJ30d90LLi" class="stamp">湖建标准</span><div data-page-node-id="7ZOHFkKLhgeREJIl5HwKwV"><strong data-page-node-id="n9B2VLnJCKHGj00dFOmt6V" id="lab-week">第 2 周 · 周三</strong><span data-page-node-id="CGzjGjkrQKtTOWSDUdd7JE">湖建组长起步 · 五维实时结算</span></div></div>
+                <button data-page-node-id="sGMEbSVmBIKtDhk3R0aa3o" type="button" class="btn btn-ghost btn-sm" id="lab-reset">重置数值</button>
+              </div>
+
+              <div data-page-node-id="1M9otB8zwSAQunuBxKBXFK" class="lab-stats" id="lab-stats" aria-label="五维数值">
+                <div data-page-node-id="lDjW9Tp9mGoKDTjHi08sqy" class="lab-stat" data-stat="peer"><div data-page-node-id="ahjPMjm4EvLGH2SS2xMkqB" class="lab-stat-head"><span data-page-node-id="c3DpF1yBD0tBQFy38bOoCd">同学好感</span><b data-page-node-id="gma9k7eUJdUMMtq6RV4BRO">40</b></div><div data-page-node-id="G9I7WwNNBa3IBNkYkCqETZ" class="stat-track"><div data-page-node-id="lFuScVKXyuyRf9FjD3712A" class="stat-fill peer" style="width:40%"></div><i data-page-node-id="412S4FJpDaxGg8oI7RECcE" class="pass-tick"></i></div></div>
+                <div data-page-node-id="sF33TYknEcskbOtbsIGpZs" class="lab-stat" data-stat="grade"><div data-page-node-id="eWyvLmix77Wu8s4v5wZyzd" class="lab-stat-head"><span data-page-node-id="AvMtlFQ7ogAIyQZEmc7tv7">成绩</span><b data-page-node-id="TdcpsHuebpOQHfNMha4kwW">60</b></div><div data-page-node-id="IHbj9EgqVbTkXnA7dVsnGq" class="stat-track"><div data-page-node-id="HWECr6aryOH7bXtyfg1bCs" class="stat-fill grade" style="width:60%"></div><i data-page-node-id="OH333G1ABBsJvA7wDo9Eop" class="pass-tick"></i></div></div>
+                <div data-page-node-id="AgwzVC1hDWFRI5AdpE4iBH" class="lab-stat" data-stat="chinese"><div data-page-node-id="N7Z2IqG78hGfYbXp3buvwj" class="lab-stat-head"><span data-page-node-id="131oF6YGrFR58YbIWwHKTV">语文老师好感</span><b data-page-node-id="7bSAEgXkAxdG6YxYdMMlf4">40</b></div><div data-page-node-id="ToTIfjpd1pxzuckLGwpL3A" class="stat-track"><div data-page-node-id="TyeOAz9UT0NRKAc1q4OA0q" class="stat-fill teacher" style="width:40%"></div><i data-page-node-id="Or61U15oGdH9cLHW5gBP0o" class="pass-tick"></i></div></div>
+                <div data-page-node-id="u7bBSzPnMqMfopGCSlNQjB" class="lab-stat" data-stat="math"><div data-page-node-id="VSbsC7HK0z6t8BCfCxRDpD" class="lab-stat-head"><span data-page-node-id="7t57K4Sn5hT3wKHeqMFOrP">数学老师好感</span><b data-page-node-id="SmBwogP0XwFm2zjUrh85Lu">40</b></div><div data-page-node-id="edEADkZJqHU8JLWSpAn2Bs" class="stat-track"><div data-page-node-id="I7stvLcPEvT4iBqgG2809K" class="stat-fill teacher" style="width:40%"></div><i data-page-node-id="YJ2BFF6I9dEXziSq5nnAHC" class="pass-tick"></i></div></div>
+                <div data-page-node-id="4lDMilIHEQbgm0V1xsnb1J" class="lab-stat" data-stat="rep"><div data-page-node-id="aCSb3IEs4cLO732KcTP91b" class="lab-stat-head"><span data-page-node-id="V6KlGIIAPO0Wmtpf6Em96J">声望</span><b data-page-node-id="A2ap0dcTYRzAI0V92Vc07h">20</b></div><div data-page-node-id="o2LDSvbRUKMUG7efaRiy8m" class="stat-track"><div data-page-node-id="7cVO0ZZsJTGNC5TfMvOtyA" class="stat-fill rep" style="width:20%"></div><i data-page-node-id="egJNTH33plADOuJVVIqyhU" class="pass-tick"></i></div></div>
+              </div>
+
+              <div data-page-node-id="r5R9XKLfAZVS09QpWGpcsn" class="dialogue-stage">
+                <img data-page-node-id="D4BXMKqkCEBGKowvWgqoXI" class="scene-bg" src="assets/room/classroom2.png" alt="夕阳照进教室">
+                <div data-page-node-id="62JwGbssyERvU4ENzhsV3i" class="portrait-wrap">
+                  <img data-page-node-id="fF0n8d4pXrq3NgjMRTLgHl" id="lab-portrait" src="assets/portraits/classmate2-1.png" alt="对话角色立绘">
+                </div>
+
+                <div data-page-node-id="LdFNRqtLOx7GyVIrNdYPaB" class="dialogue-ui">
+                  <div data-page-node-id="9e6wONympCrVrRlZN12BUg" class="dialogic-name light-name" id="lab-speaker">同桌 · 林晓</div>
+                  <div data-page-node-id="T0HDQUzn90JdymZbCfgpCE" class="dialogic-box lab-dialog-box">
+                    <p data-page-node-id="vrOqrz3Y4xeUTdHtpPOmXm" id="lab-text">“完了完了，我刚传过去的纸条掉到讲台边了……语文老师正往下看。你坐过道，帮不帮我踢到桌底下去？”</p>
+                    <div data-page-node-id="thrBIBvLfSPflC3FKyEpZ8" class="choice-list" id="lab-options"></div>
+                    <div data-page-node-id="h9kmfoP5Zcnh3SdazNoYHK" class="reply-panel" id="lab-reply" hidden="" aria-live="polite">
+                      <div data-page-node-id="HVZCq1Gw2k23ezyqGB06v5" class="reply-head"><strong data-page-node-id="6LCXRyLtAiHiUZgTUmBjns" id="lab-reply-title">结算结果</strong><div data-page-node-id="jwS2djiHDlQpDJab6mESza" class="delta-chips" id="lab-deltas"></div></div>
+                      <p data-page-node-id="PvDAgZRhFMApw9uLDSxq24" id="lab-reply-text"></p>
+                      <div data-page-node-id="Ri0kpwFlYZM4vp7cJe1t2J" class="reply-meta" id="lab-flag"></div>
+                      <button data-page-node-id="3kGz2l05zB16QrxOsv3BY7" type="button" class="btn btn-primary btn-sm" id="lab-next">再经历一件事<svg data-page-node-id="kRFLcGUS28UPSCkhIXOB0U" class="icon"><use data-page-node-id="1MrTONJHwA9d4YaN3AK4tn" href="#i-arrow"></use></svg></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p data-page-node-id="brH8J4gN4CqdmiNG3jYM9O" class="lab-disclaimer">* 网页交互事件为展示核心机制编写的示例剧情。<code data-page-node-id="sDgvSJg84mFJvSLhIOQZuG" data-pnid-children="aXprEv3ds6iAyrOxyo6AWD">data/events.json</code></p>
+            </div>
+          </div>
+        </section>
+
+                <section data-page-node-id="vV0cPwomGQ273DrF5H3UyN" class="section" id="battle">
+          <div data-page-node-id="1C2LyUGIXEDvX1C1FVVQXq" class="container">
+            <div data-page-node-id="JXESkvm51irnNDiSnPPcqB" class="section-heading reveal">
+              <div data-page-node-id="3BG6ZNtcV9L5zu8k53mErO">
+                <span data-page-node-id="QcGvzR2OGimsjEDfxmW6JH" class="section-kicker">03 · 立场对决（Alpha0.9 重做）</span>
+                <h2 data-page-node-id="Uuw9g2LbyUv4PI6DSpLN2u">一场吵架，拼的不是手速，<br data-page-node-id="oj6iRNDG1rqemkF6YmGFkr">是你能不能读懂对方下一句。</h2>
+              </div>
+              <p data-page-node-id="dBQAfwT8c5pqB65jTZmbIx">Alpha0.9 重做战斗：「普攻 / 格挡 / 大招」三招，立场 12 点、气势 0～3，读招分辨对手普攻、格挡、重手或破绽。下方按游戏内实机界面与规则等比还原，可直接上手试玩。</p>
+            </div>
+
+            <div data-page-node-id="34jUV6SBsnLpxudCzN9Z0E" class="battle-showcase reveal">
+              <div data-page-node-id="9CZFj6AxY3IUSTjr2iMt7P" class="battle-showcase-bar">
+                <div data-page-node-id="g0czt9fjWAGsy0xTqIUvif" class="battle-live-tag"><span data-page-node-id="JP5IHDYVAPOXrlXD3AF0z6" class="dot green"></span>实机纸片风界面等比还原 · <code data-page-node-id="ck45tx4HlJWc3XqRwGXp0D" data-pnid-children="tz5k4yDXJhKULVCrpFToLT">res://scenes/Battle.tscn</code></div>
+                <div data-page-node-id="gYKPrZYOZ2MQJhxqmTSV7e" class="battle-controls">
+                  <div data-page-node-id="MNoiX7PRx4CYoOt7LEW13U" class="battle-mode-switch" role="group" aria-label="切换单挑或群战演示">
+                    <button data-page-node-id="oCSuGTginDQzwzVAGniMDu" type="button" class="battle-mode-btn active" data-battle-mode="single">单挑</button>
+                    <button data-page-node-id="UBQ1oGg4TiVC1Dut1PXykb" type="button" class="battle-mode-btn" data-battle-mode="multi">群战（2 人）</button>
+                  </div>
+                  <button data-page-node-id="WDRdNLsoUPXTHG7CkG4ABP" type="button" class="btn btn-ghost btn-sm" id="battle-reset">重新对决</button>
+                </div>
+              </div>
+
+              <div data-page-node-id="XDiIFOC1TKYJ2SzwR6fwVH" class="game-battle-scroll" id="game-battle-scroll">
+                <div data-page-node-id="SiMCJ2YyQGHtqq2T7unBSg" class="game-battle-stage" id="game-battle-stage" aria-label="班干部模拟器 Alpha0.9 战斗界面演示">
+                  <div data-page-node-id="yn2WL40lsKhNqPkndKowSh" class="gb-header">
+                    <h3 data-page-node-id="xWNSyjcniH5CEp6OGL8lhG" class="gb-title">立场对决</h3>
+                    <div data-page-node-id="sWSzb3IkfGLBREzuQQKytA" class="gb-header-right">
+                      <span data-page-node-id="avuxNYvtSImhtfgA17JAQh" class="gb-broken-tag" id="gb-broken-tag" hidden="">【破防】只能自救</span>
+                      <span data-page-node-id="uU2gsCyPrsI7bymIbjDOV8" class="gb-round-label" id="gb-round-label">第 1 / 10 回合 · 难度：普通</span>
+                    </div>
+                  </div>
+                  <div data-page-node-id="HO4DaeQyILPdiqyE4UFaS8" class="gb-cards-layer" id="gb-cards-layer"></div>
+                  <div data-page-node-id="adyJJnLNBoD5cbEdcQzL2I" class="gb-tell-panel" id="gb-tell-panel"><span data-page-node-id="EDGDds1UfzkFlvridN3Sv6" id="gb-tell-text">【读招】</span></div>
+                  <div data-page-node-id="8w0uVp3AJJWFHxZYGEzoRH" class="gb-choice-zone" id="gb-choice-zone" role="group" aria-label="战斗招式选项"></div>
+                  <div data-page-node-id="ru5HNecTC7UU5MgMFaqezS" class="gb-log-panel"><div data-page-node-id="wAahZQpAYL37GFS6gMbIHr" class="gb-log-lines" id="gb-log-lines" aria-live="polite"></div></div>
+                  <div data-page-node-id="kUVvnd6G09DfUdj6UWBAsD" class="gb-fx-layer" id="gb-fx-layer" aria-hidden="true"></div>
+                  <div data-page-node-id="Hdt1qJS4E8b2qFgr4jcHdI" class="gb-result-backdrop" id="gb-result-backdrop" hidden="">
+                    <div data-page-node-id="5G6GIkVyB6GVDfY7BNJFF6" class="gb-result-card">
+                      <p data-page-node-id="7CEDHFpY4e90ffan2cEqfx" class="gb-result-text" id="gb-result-text"></p>
+                      <button data-page-node-id="ggB7uagvG9OdxvWGmhuhUP" type="button" class="gb-primary-btn" id="gb-result-close">收场</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p data-page-node-id="2GUHB1PgDs48lOu8ELnCKC" class="mobile-swipe-hint">手机端可左右滑动查看完整 16:9 对决界面。</p>
+
+              <div data-page-node-id="xyb8R6o8hRAFWe7Ofucitu" class="battle-feature-grid">
+                <div data-page-node-id="b0wF6vgqz0pIXldaCEjGp3" class="battle-feature-item"><h4 data-page-node-id="TjQpZbfVy6ux4ouFCBvJOq">普攻 / 格挡 / 大招</h4><p data-page-node-id="doxa5xi4a6qmGnFZHEiShA">普攻互压 1 点、抓破绽压 3 点；格挡稳住挡下重手能让对方露出破绽；大招满 3 气势可用，5 伤无视格挡，用完清零并进入破防。</p></div>
+                <div data-page-node-id="HWARwuG3Pttgpc8Hb6Dsn4" class="battle-feature-item"><h4 data-page-node-id="jDw2XcRqala7JCdo9z5T7r">气势 0～3 与破防自救</h4><p data-page-node-id="juTjq1UcFwSGtf5MPlHFxQ">成功格挡、抓破绽、双方同格挡都能攒气势；被格挡或撞上重手会掉气势。玩家气势归零破防后，下回合只能「稳住 / 硬顶」找回至少 1 点气势。</p></div>
+                <div data-page-node-id="hZ4OfzUxfCUbfPM9u7Sxjt" class="battle-feature-item"><h4 data-page-node-id="h5IocHD4zzYGm6XIsL5JQS">群战、受击上限与老师参战</h4><p data-page-node-id="QjyG7U3FH3h9Dl05BzgPnP">多名对手各有独立立场与气势，点击上方「群战」可直接体验；整回合受击上限 4 点，游戏内也支持老师参战与事件胜负结算覆盖。</p></div>
+                <div data-page-node-id="jWFyBBRaVVik9Dg87IC8IF" class="battle-feature-item"><h4 data-page-node-id="p7SJwtXkMmvsmoNw6GvJ8V">专属技与行为难度</h4><p data-page-node-id="Fihfl1DU6X4ARd2OxV8tv3">每职位 2 个专属技按累计场次在第 4、7 场解锁，只改招式倍率。代码有简单 / 普通 / 困难 / 地狱四档，实机当前默认「普通」暂未开放选择。</p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section data-page-node-id="9rKDqo6uDb5807OCYhZpA5" class="section section-tinted" id="classmates">
+          <div data-page-node-id="uLUH2ch3VIORBawvicAKUl" class="container">
+            <div data-page-node-id="VV7tBoGXVT0pJc0W1bCYvF" class="section-heading reveal">
+              <div data-page-node-id="OceopN8OFGbZ2pXcTLVT6Z">
+                <span data-page-node-id="ytHQI9P6zQWrmHDO2T3IQ1" class="section-kicker">04 · 班级生态</span>
+                <h2 data-page-node-id="nXC9GRx75plMqEQ4MbAOEc">四十个人的教室，<br data-page-node-id="sS6TTVA1s9cHK9b5yiZ55y">每个人都有一张自己的算盘。</h2>
+              </div>
+              <p data-page-node-id="6YtRTmB0lHzxE76xfomCfn">从差生、平民到课代表、副班长与大班长；新增「学习委员」正式入编，而「资本家」则是班里固定存在、拥有独立好感的特殊角色。</p>
+            </div>
+
+            <div data-page-node-id="7pU9AfBc93mRTQ34JCn0dQ" class="class-grid">
+              <div data-page-node-id="KgDizG1JFLrRfuMqWr3fx4" class="position-panel paper-card reveal">
+                <div data-page-node-id="JM6qOrCLO0T5oEgrbHe6PY" class="panel-head">
+                  <div data-page-node-id="ZcfOHKvIgaJBBxx1jHDCpw"><span data-page-node-id="cDmMCqDdA2I4P3oZbCqdll" class="mini-label">职位天梯 · 共 40 个编制</span><h3 data-page-node-id="3c9GD4ySoDNDZ9VhmQzAjk">往上爬的不只是头衔</h3></div>
+                  <span data-page-node-id="zSaQCgyVgAWeLGDV2rDxhM" class="quota-pill">编制总和 40</span>
+                </div>
+                <div data-page-node-id="IL4bsBppNoGtyhiFhUxnxT" class="tier-filters" role="group" aria-label="按层级筛选职位">
+                  <button data-page-node-id="GpJSinh5jM1RoVHxuiaHvx" type="button" class="tier-filter active" data-tier="all">全部</button>
+                  <button data-page-node-id="ViiYwO0l3zmJ8IbJaCxXlz" type="button" class="tier-filter" data-tier="lower">下 / 中等</button>
+                  <button data-page-node-id="wtIbHvQPy7dZXhhHHPE9Pi" type="button" class="tier-filter" data-tier="mid">中上层</button>
+                  <button data-page-node-id="czOHudEDFHwwYsd1QiBJTg" type="button" class="tier-filter" data-tier="upper">上层</button>
+                  <button data-page-node-id="gTLzgQXwqIWHeTVoVvEH0f" type="button" class="tier-filter" data-tier="top">顶层</button>
+                </div>
+                <div data-page-node-id="CHDEX2Fm1741HUOkeHLKdd" class="position-list" id="position-list">
+                  <button data-page-node-id="ZZEZJmBAdm3YEsmRih1qLE" type="button" class="position-row" data-tier="lower"><span data-page-node-id="4P6BiALCgfCr7bA6BDNKCj" class="level-badge lv0">Lv.0</span><b data-page-node-id="4UtAani2655OnShO2qwnIS">差生</b><span data-page-node-id="3MaQ3f2DsyudWLCwbhAjex" class="tier-name">下层</span><em data-page-node-id="DMV5RsFcXT0l1QQnFZLPGm">7 人</em></button>
+                  <button data-page-node-id="mRFSqFvyJ3VGvDsd4rV4ZB" type="button" class="position-row" data-tier="lower"><span data-page-node-id="YGHhlDf5xIruBTprc1EKmY" class="level-badge lv1">Lv.1</span><b data-page-node-id="efP6TBJrxEaMY2mSBifUuk">平民</b><span data-page-node-id="vRCSDICJfNTSDEKvkTTNGK" class="tier-name">中等</span><em data-page-node-id="6BmLfrEN355sMg52LZdBKK">16 人</em></button>
+                  <button data-page-node-id="wHc9hOGvsiVFcNCznZ1SCe" type="button" class="position-row special-row" data-tier="special"><span data-page-node-id="rlHld8JFOYwOtzbZcfMwy4" class="level-badge special">特殊</span><b data-page-node-id="3wfjIds21NlD61UoG2OFHU">资本家</b><span data-page-node-id="UUbsloZaPCUnNQdAmVAeDF" class="tier-name">固定职位</span><em data-page-node-id="V67CVKo8DbijIAv7D9aBRz">1 人</em></button>
+                  <button data-page-node-id="B572wZLTGzX8C55DqiVtEy" type="button" class="position-row" data-tier="mid"><span data-page-node-id="1BmCr2ZfxMAM52OXwc4ksh" class="level-badge lv2">Lv.2</span><b data-page-node-id="OIVwAD4Te12Rwa1mfXFlFE">语文 / 数学组长</b><span data-page-node-id="QHD82CT0CDA7EC6N4XUolK" class="tier-name">中上层</span><em data-page-node-id="S03OSQY4pTsAysGZKKFgMW">各 3 人</em></button>
+                  <button data-page-node-id="QZoUns3TqCldHLXbeEBbcy" type="button" class="position-row is-new" data-tier="mid"><span data-page-node-id="G3HiOQsoTB73SYg3InvV1J" class="level-badge lv3">Lv.3</span><b data-page-node-id="VzjuhKdnua7LVqkJQCeUNy">学习委员 <i data-page-node-id="npvxsHu9w6csjaF7G3MKKR">NEW</i></b><span data-page-node-id="MdhlUxE5uCk5JsZQGe7DuF" class="tier-name">中上层</span><em data-page-node-id="OzO5u3GduLUu3kSQRYqGCL">1 人</em></button>
+                  <button data-page-node-id="VSdImu86rmYBGzkgRg3SEv" type="button" class="position-row" data-tier="mid"><span data-page-node-id="gIqPtS5e58X4YWjFCz7M6g" class="level-badge lv3">Lv.3</span><b data-page-node-id="fld8wRR8fubiBvSHZvl3WL">纪律 / 体育 / 文艺 / 心理委员</b><span data-page-node-id="GprtHN0RGYpSoGnBzSJiJy" class="tier-name">中上层</span><em data-page-node-id="Z8zaYng1Ld5ypJa61dR14H">各 1 人</em></button>
+                  <button data-page-node-id="FevqhZZD9v7C275WynUfzh" type="button" class="position-row" data-tier="upper"><span data-page-node-id="XP4sNp4pQYQzx8qG9mIzjf" class="level-badge lv4">Lv.4</span><b data-page-node-id="rY2rmCdhQG8535NOXvnCyr">语文 / 数学课代表</b><span data-page-node-id="HDA9VaQ09p1HLxylYev72A" class="tier-name">上层</span><em data-page-node-id="Dyxc185noFraTKB6ThRoRr">各 1 人</em></button>
+                  <button data-page-node-id="FrFWgWcY9GcgrUZh6FmxWT" type="button" class="position-row" data-tier="upper"><span data-page-node-id="3pkWLF5zEOAVMGdHyqiFWc" class="level-badge lv5">Lv.5</span><b data-page-node-id="oIaFd9ilexeog1zwI6ZvDn">副班长</b><span data-page-node-id="W8Uu3YK88qBFELYGF2QLKt" class="tier-name">上层</span><em data-page-node-id="OiR90UDnNuXN6DKft6vHTi">2 人</em></button>
+                  <button data-page-node-id="1BYkukJz6b5csNTdtl4jAj" type="button" class="position-row monitor-row" data-tier="top"><span data-page-node-id="EJ4N8maCzztzTN8WjsiPdQ" class="level-badge lv6">Lv.6</span><b data-page-node-id="nFtoRDG2gHtwAFPtDJil1h">大班长</b><span data-page-node-id="OIMuZYFOwIbwiHpXa9FzCJ" class="tier-name">顶层</span><em data-page-node-id="u422TuVCFS1qJfHFrNtdoc">1 人</em></button>
+                </div>
+                <div data-page-node-id="qroaY9I05gGGeEq97ISi0D" class="position-detail" id="position-detail" aria-live="polite">
+                  <strong data-page-node-id="IylCCHzdlmHy0KLuIH1EDL">提示：点击任意职位查看晋升定位</strong>
+                  <p data-page-node-id="P2B7thLAlsrowPwNyCHdBS">升职不仅改变数值门槛，还会解锁新的策略与事件选项。学期第 3 / 5 / 7 / 8 周是关键选举窗口。</p>
+                </div>
+              </div>
+
+              <div data-page-node-id="Cw6zk2ekfBAP7yAqAtYqqq" class="cast-column">
+                <article data-page-node-id="HNj9PSJuz5PFY8VGtTAUwA" class="cast-card paper-card reveal delay-1">
+                  <div data-page-node-id="lM2H2cLHB40WDyBW6AXbQu" class="cast-portrait bg-blue-soft"><img data-page-node-id="pjuhciVdwiwplPBlpTdqRw" src="assets/portraits/classmate1-1.png" alt="男同学立绘"><span data-page-node-id="ET01MR2OJt6rvh2yLWvuSR" class="cast-tag">同学录 NPC</span></div>
+                  <div data-page-node-id="ltgDFw4Io4UzEZLPb0jIjM" class="cast-body"><h3 data-page-node-id="xjaFIHyNDLFO1dYJURDnnR">日常同学</h3><p data-page-node-id="iLXjCseaKZObPoaXtReRh6">在大厅、课间与事件中与你碰面。你的每一次公开批评、包庇或拉票，都会改写他们对班干部的看法。</p><div data-page-node-id="YnrMskMtegZIMa9TW3fjXu" class="cast-meta"><span data-page-node-id="0CmYsFIfTiRm6mL44QvSWb">姓名 / 立绘池</span><span data-page-node-id="cw9PXMZBRiqj5ygX0IEqOs">独立好感</span></div></div>
+                </article>
+                <article data-page-node-id="48yFsyGbJXBG5Eg7nDT4zX" class="cast-card paper-card reveal delay-2">
+                  <div data-page-node-id="vbjxOrDbRNmGVlefcvzIAS" class="cast-portrait bg-gold-soft"><img data-page-node-id="f2i0Z6saZpZp2LRQy8CpNP" src="assets/portraits/capitalist.png" alt="资本家角色立绘"><span data-page-node-id="G5XrbsfGPsxoeLGgegMrd2" class="cast-tag gold-tag">固定特殊职位</span></div>
+                  <div data-page-node-id="U6FqmHMeJPLR5nYo5icXmb" class="cast-body"><h3 data-page-node-id="DZErCzFPVWol2QmNLp1x34">资本家</h3><p data-page-node-id="drGBRDuWDW08qhXTatsu4K">不是随机路人的重复皮肤——他是班里固定的一席之位，有名字、独立好感、专属立绘，会在课间大厅出现并进入同学录。</p><div data-page-node-id="qFjZfbTOjbEl7ugQDAKGr7" class="cast-meta"><span data-page-node-id="EQozOWbnSNSCLkEDD0btrG">专属立绘</span><span data-page-node-id="2BwFdiTsFOeGRraNfZgDuQ">课间面板</span></div></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+                <section data-page-node-id="ioDHKePEQxy4OxnrI86Tf7" class="section" id="progress">
+          <div data-page-node-id="2oJ9z4lZR9RBS0MXRZnkvW" class="container">
+            <div data-page-node-id="WSgNELoONx8eZ5RWLbYLXk" class="section-heading reveal">
+              <div data-page-node-id="phQv81msekWQJwuxykUS1X">
+                <span data-page-node-id="eooxs7XEy74TFdAQFuaOn3" class="section-kicker">05 · 开发进度档案</span>
+                <h2 data-page-node-id="rFrBMNmohMrWeg4beinoHR"><br data-page-node-id="I0WvepHpAXQEhlO1JcWf7P">Alpha0.9 正式汇总。</h2>
+              </div>
+              <p data-page-node-id="N27HbHa8BZbEkpnutRt3T2">截至 2027-01-01，Alpha0.9（Github main 分支 <code data-page-node-id="ylBm0fEbuuej4z0odd11yE" data-pnid-children="1hY7tFc7zHI7Z5iW5AONAK">99ff0ea</code>）已汇总 Snapshot4～7：战斗重做与对决纸片风 UI、切页与弹窗动效、低动效、自定义包管理和选项页均已入库。当前重心是界面/动效打磨、音频接入与任务/考试/晋升玩法。</p>
+            </div>
+
+            <div data-page-node-id="C2zalXDD2XCd7NfTHKvnMp" class="progress-summary reveal">
+              <div data-page-node-id="tujXIqTqCXZTtz5ZRMpIz9" class="release-card paper-card">
+                <div data-page-node-id="ZG4MSEKFNFsvDFNViz5VPh" class="release-head"><span data-page-node-id="yV6zRH4E3yjyvruZQElGRT" class="big-alpha">ALPHA <b data-page-node-id="TWbxYmo0av4MJmLzq0A2Cx">0.9</b></span><span data-page-node-id="wTdIoUc54CWguAZAoOT0GX" class="status-chip"><span data-page-node-id="yS8bEjRhcGAoJ0xCmFQ6kh" class="dot green"></span>main · 99ff0ea</span></div>
+                <h3 data-page-node-id="7CCCn4hKJB7wFx9tInFIIi">Snapshot4～7 更新汇总</h3>
+                <p data-page-node-id="3Y68vavHeYHeBslQDINgPY" style="white-space:pre-wrap;font-weight:400;text-decoration-line:none;font-size:14px">对决重做：普攻 / 格挡 / 大招 + 立场 / 气势 + 破防自救，并换上纸卡、米纸读招便签、CircleMeter 圆形徽章和落败物理弹开结算；
+动画：加入整页推入、覆盖层弹窗动效、低动效模式、自定义包管理、事件 README 与显示 / 音频选项页。
+自定义包：加入自定义包管理界面，管理更方便</p>
+                <div data-page-node-id="kxkGskwOs24Kz8qlJqw6FL" class="save-code-preview"><span data-page-node-id="ZER8EJIi3u5SbB98Hlj6nc">版本</span><code data-page-node-id="daQOdzi419f2cggUn5n3vd" data-pnid-children="yLZlTFIsDoVxBLjC18wCKw">Alpha0.9</code><button data-page-node-id="ZPHGqNfjBTXKn6SuJJ2iBD" type="button" class="copy-btn" id="copy-demo-code">复制版本号</button></div>
+                <ul data-page-node-id="6kJbLLjAIpdFVGa8DebcMA" class="check-list">
+                  <li data-page-node-id="Y2KoHOszJSJhKvcbXV4wxf"><svg data-page-node-id="QHVHIXjwXXBz3jNKYJrOQo" class="icon"><use data-page-node-id="LuhU2KIuhljyBWPP6kPVbs" href="#i-check"></use></svg>战斗自检：77 项核心、17 项 UI、35 项群战、13 项纸片风 UI</li>
+                  <li data-page-node-id="XtoFBa5O5q83H2xM03APYV"><svg data-page-node-id="VJQkLVFW0eGMBU0myapwyG" class="icon"><use data-page-node-id="9PuFr5Kv8eaVatL5mRGaIj" href="#i-check"></use></svg>暂停菜单 24 项、切页动效 36 项、低动效 7 项通过</li>
+                  <li data-page-node-id="nrO3U13poSTBkV5E94C2tp"><svg data-page-node-id="jStZHUpewBgpsM9bi02sc5" class="icon"><use data-page-node-id="pDWuW74PkBemO6tqz1i5Ux" href="#i-check"></use></svg>选项页双入口、自定义包三栏与启用名单自检通过</li>
+                </ul>
+              </div>
+
+              <div data-page-node-id="nWnFPp7eUfuqjc3ieVtUyF" class="ui-focus-card paper-card">
+                <div data-page-node-id="NMceV8GOBwIgcVsv2po2nb" class="ui-focus-head"><div data-page-node-id="Ho8vWKIfZVzFcLtJiDP1Y5"><span data-page-node-id="wWjNhOKd60BvXNo1hqk7YG" class="mini-label">Alpha0.9 新体验</span><h3 data-page-node-id="YnyCQBxrzI7lk1B34yZQIC">选项页 · 即时生效并保存</h3></div><span data-page-node-id="6XHtFozpgp3KeEGifc3Frh" class="style-badge">显示 / 音频</span></div>
+                <p data-page-node-id="WjFtaCE492ud0un9zR1V4D">主界面「选项」整页推入并保留主界面背景，暂停菜单「选项」透明覆盖打开。低动效联动切页与弹窗动画，总音量控制 Master 总线；玩家修改立即生效并写入 <code data-page-node-id="F5o6BsrV1GkMqqA9WGxXOJ" data-pnid-children="dJ6XUFKbGQPsABHIMmfSt8">user://settings.cfg</code>。</p>
+
+                <div data-page-node-id="k6pAOJwNDEUOMNDNARf3gI" class="options-mini">
+                  <div data-page-node-id="VC0DtxluwKyhjU01zFNgH1" class="opt-mini-head">
+                    <span data-page-node-id="2SYy3NTUooW1wwAko2dBiB" class="opt-mini-title">选项预览</span>
+                    <div data-page-node-id="zSFjFBQgcrNaGSs8iMRFl8" class="opt-mini-tabs" aria-hidden="true"><span data-page-node-id="Ae3qpobbcfHeQHbPdm81zc" class="on">显示</span><span data-page-node-id="ibjy3E1NLVls4QjNct3Fjh">音频</span></div>
+                  </div>
+                  <div data-page-node-id="QE6YOW6xAE2K8V9sPbxJ7k" class="opt-mini-row">
+                    <div data-page-node-id="W0od0a13uTraxu3xnMqCyP">低动效模式<small data-page-node-id="lWFiMW7rbgVE99smR3pYTq">联动 ScenePageSlide / PanelPopAnim</small></div>
+                    <div data-page-node-id="HGFWlbM8gPsArNsMMPGk1F" style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)"><span data-page-node-id="6yWKAGwaL6t5e62f5XUZAJ" id="demo-low-motion-label">关闭</span><button data-page-node-id="SuCybxqz9E925LEkYdLq8X" type="button" class="opt-switch" id="demo-low-motion" aria-pressed="false" aria-label="切换低动效预览"></button></div>
+                  </div>
+                  <div data-page-node-id="fPCQYf5X2CUf6kOnaUa5pr" class="opt-mini-row">
+                    <div data-page-node-id="pwKZcvCYUnudS1NC72tWR8">总音量<small data-page-node-id="yD6bP8RZTveRtWbhPgc17E">AudioPrefs → Master 总线（默认 100%）</small></div>
+                    <div data-page-node-id="4aR5hoaf58lGL5nfgJxGVN" style="display:flex;align-items:center;gap:8px"><input data-page-node-id="kAP1XAwq3KcnGeWbGC248H" type="range" class="opt-volume" id="demo-volume" min="0" max="100" value="100" aria-label="总音量预览"><b data-page-node-id="Zj3f5ryr7dVEMEicgpZ5ef" id="demo-volume-label" style="font-size:12px;width:36px">100%</b></div>
+                  </div>
+                  <p data-page-node-id="wYaw2wXUGCiMSRX3ljZgNb" class="opt-footnote">* 网页交互仅作界面演示，不会修改本地游戏配置。当前游戏尚未接入音乐音效资源，接入音量后听感生效。</p>
+                </div>
+                <div data-page-node-id="d9nQ444eVoGkSGPo9hqtrR" class="alpha09-chips">
+                  <span data-page-node-id="NJNiEd1KznbT8IjhIRRFql">自定义包三栏管理</span><span data-page-node-id="z6mtrVcumeF4os9gD9N71J">新事件包点确定才加载</span><span data-page-node-id="i8BGNT9m6Ihv2Y86Xjlfrp">整页推入 0.6s</span><span data-page-node-id="zBvGfOTvnc6gvuRWtxXDBw">弹窗上跳回弹</span><span data-page-node-id="Ue3QV1Hrc83fdGSzrjKtAc">PaperFileDialog 纸片框</span>
+                </div>
+              </div>
+            </div>
+
+            <div data-page-node-id="Bj3SiCYxStRLcHhyRqNrUP" class="tech-bar reveal">
+              <div data-page-node-id="tlMneC9EM8NNJrNfO1q1Sw" class="tech-item"><svg data-page-node-id="9M5Q1TsH4V2XkIo8WPIEJB" class="icon"><use data-page-node-id="kM4zpIUnNBt2ktKvPvi1vO" href="#i-code"></use></svg><div data-page-node-id="CL1gyXbwO1H69zGFqeRQRG"><b data-page-node-id="f1AHLbhJ9YSMuJPHcV2yhi">约 40 个自动化自检场景</b><span data-page-node-id="YBt3H6ztDEevFIvsXHSTwa">覆盖战斗、自定义包、选项页与页间动效</span></div></div>
+              <div data-page-node-id="oHm9MzZPnPFUuiNgCEXeyk" class="tech-item"><svg data-page-node-id="6q9Cf7e2tS8EHMVeeTDGE3" class="icon"><use data-page-node-id="vPTOpviIwngFpYFdptfe2i" href="#i-spark"></use></svg><div data-page-node-id="npfCpkE0KqTTDQ1kPVQDJX"><b data-page-node-id="SnieGLBnMHPUTEZ1hhSdsj">下一步：原创音频与玩法</b><span data-page-node-id="ZaxbCVtSNwxvRCLR7wVebd">纯手搓非 AI 音乐音效 · 任务引导 · 考试 · 晋升</span></div></div>
+              <div data-page-node-id="RjeqEZT1DZiXiJwwVFio4s" class="tech-item"><svg data-page-node-id="4Rdtsu6FcVDJaiSlu4VPZv" class="icon"><use data-page-node-id="0QKj9rLNjQC7tYYFRvMKpm" href="#i-shield"></use></svg><div data-page-node-id="KzPgFbSGyKGjm3vrJ5ZYUe"><b data-page-node-id="YIuSqaS2J4ddg1DYIIUNJt">Source-Available 许可</b><span data-page-node-id="h60XR8Ho1JXjHE0BfYGkqG">PolyForm Noncommercial 1.0.0，非商业使用</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section data-page-node-id="j9F6A1ALRjmNKUKurMr84q" class="section section-tinted" id="future">
+          <div data-page-node-id="kFtvlpDXZH9mr8CpV45BoL" class="container">
+            <div data-page-node-id="AojD5mv5p0qShn6izmo1AQ" class="section-heading reveal">
+              <div data-page-node-id="KiS4oLQEasaf4FBXzfAvPw">
+                <span data-page-node-id="Jg8XKeESdITNHfQjvHLJ1J" class="section-kicker">06 · 未来规划</span>
+                <h2 data-page-node-id="aoFO9B0Xy0xTg20Dl18FnU">从一段旋律开始，<br data-page-node-id="9KNIm2nwwPCnN0JzhJSMOJ">把校园日常补得更完整。</h2>
+              </div>
+              <p data-page-node-id="Q9KJ8PavA2LoucLl9ndGdk">Alpha0.9 把战斗、界面和动效底座铺稳之后，接下来主攻四个方向：原创音乐音效、任务与新手引导、考试系统，以及从组长到大班长的晋升路径。</p>
+            </div>
+
+            <article data-page-node-id="vY5pIqsyX1vcjq1RHizPe9" class="future-feature-card paper-card reveal">
+              <div data-page-node-id="sqr6kzphyshtwCiGtCcj4n">
+                <span data-page-node-id="MyEP6AQHR2bAXQAaWdqgwG" class="future-tag">重点方向 01 · 音乐与音效</span>
+                <h3 data-page-node-id="FXKzRyCx8nCvvINpZfCaXe">纯手搓原创音乐音效，非 AI 音乐</h3>
+                <p data-page-node-id="WyT52vlca3WV7LFoKzqZo8">目前游戏里还没有任何音乐音效。接下来计划加入几首原创音乐和配套音效——全部纯手搓制作，不走 AI 生成。选项页的总音量控制（<code data-page-node-id="Yq1fNLu5hOebZ8cTllsHDF" data-pnid-children="HjqtUMrEgbbS0TFAoY00ME">AudioPrefs → Master</code>）已经就位，音频接入后可以直接生效。</p>
+                <div data-page-node-id="SUGyiya9mEcLMyWrLv1OEe" class="signal-chain" aria-label="音频链路">
+                  <span data-page-node-id="6IOqbjC9jPIdZp5x9mkJjc" class="signal-node">原创音乐 / 音效资源</span>
+                  <span data-page-node-id="n5GYsDGn19yQuQEwvaaWGH" class="signal-arrow">→</span>
+                  <span data-page-node-id="aRZMoGEu0lzODzCZVtjhi0" class="signal-node">AudioPrefs</span>
+                  <span data-page-node-id="5f43NMf8YoNynC924flpm1" class="signal-arrow">→</span>
+                  <span data-page-node-id="ysqIwpEpaQCkI8cUXpRl99" class="signal-node">Master 总线</span>
+                  <span data-page-node-id="18X5duu47UCMQVMSXYEbFe" class="signal-node ready">总音量调节已就绪</span>
+                </div>
+              </div>
+              <div data-page-node-id="AJgwLKcjM8NZb8KYp6GBBS" class="music-visual" aria-label="原创音乐示意图">
+                <div data-page-node-id="gOME0YlJxyNLA9eHzlgZdS" class="music-visual-head"><span data-page-node-id="FUZGm0cOR6IYMmH8ifiB2c">ORIGINAL SOUNDTRACK</span><span data-page-node-id="apNUwRBwFxYBRxja5sibZN" class="handmade-stamp">纯手搓</span></div>
+                <div data-page-node-id="fGdZ9zn4q4W74e79TPTHxR" class="waveform" aria-hidden="true">
+                  <i data-page-node-id="KA160uktK5s4pGa8rnSLYi" style="height:34%"></i><i data-page-node-id="zylC6uXOF6wAaFASOfFy86" style="height:58%"></i><i data-page-node-id="gY2OPyE4jqjOi0juBSdTyQ" class="gold-bar" style="height:82%"></i><i data-page-node-id="SeSXuctTo8nu3p5m2EsBja" style="height:46%"></i><i data-page-node-id="nFXKusCMvYaXHKZ3OvvNXF" style="height:72%"></i><i data-page-node-id="H0eWE2PRAzo5YE4X8X5g21" class="gold-bar" style="height:96%"></i><i data-page-node-id="WXjId2JdHzWpkTDzJiyqvE" style="height:64%"></i><i data-page-node-id="XgAKjTWeooOnyjHBm6qhFK" style="height:40%"></i><i data-page-node-id="2lTdTDakDmjA9rNwR2sDlZ" style="height:78%"></i><i data-page-node-id="lCspDv9E2WfoQ81q1tEWph" class="gold-bar" style="height:88%"></i><i data-page-node-id="YnQA4gnFnA3lnSku8PBbAu" style="height:52%"></i><i data-page-node-id="Q40NivRbnNCXpA99xdzsGp" style="height:68%"></i><i data-page-node-id="KnobBrGzBhb2bBHNZfseF6" style="height:34%"></i><i data-page-node-id="e232kGVq7hyRocyDhWJL8K" class="gold-bar" style="height:76%"></i><i data-page-node-id="BnAy2BAbrGQ0hIdeGvi9DT" style="height:50%"></i><i data-page-node-id="fQ5rsJLzaHrj5jrQVBfeBp" style="height:28%"></i>
+                </div>
+                <div data-page-node-id="0t0JGRptueL3xBey7tDRyP" class="music-visual-foot"><strong data-page-node-id="7nJk3JFmLULParBEquMnoH">几首原创音乐 + 配套音效</strong><span data-page-node-id="brPO6FhBfX6Df4CPRj4GRA">非 AI 生成，老一辈艺术人还在手搓！</span></div>
+              </div>
+            </article>
+
+            <div data-page-node-id="EQzcju2Aa26KDrdyAJdXXs" class="future-grid">
+              <article data-page-node-id="Rfs9AtQsEFmunkwDMxhllX" class="future-card paper-card reveal">
+                <div data-page-node-id="CsCiVPnUK1NmBGy31iGvFV" class="future-card-top">
+                  <span data-page-node-id="kIG24SgTrYRkTrAVZ2x1OO" class="icon-box blue"><svg data-page-node-id="FXnZMm1mQwkWVhodqwlBK9" class="icon" viewBox="0 0 24 24"><rect data-page-node-id="6JGFV5hPACarSnggHvgwkD" x="5" y="4" width="14" height="17" rx="2"></rect><path data-page-node-id="SEsNp5251bu8stjLwLwiC0" d="M9 4V2h6v2M9 10h6M9 14h4"></path></svg></span>
+                  <span data-page-node-id="jmuh3r4yjJ3YRlWdKigdY0" class="card-index">02</span>
+                </div>
+                <h3 data-page-node-id="EAOafdqrfaDCYFb0W1cV7O">任务系统与新手引导</h3>
+                <p data-page-node-id="6YYF0ATn9vzH4DFa09fHfA">任务系统负责把玩家带进班级节奏：接取任务、完成各项要求，最后拿到报酬。新手教程也将直接基于任务系统来做，不用再单独啃规则说明。</p>
+                <div data-page-node-id="igLUL4MmRKlPipQ3T11dWC" class="flow-chips"><span data-page-node-id="xrU6DR7ncbNjy8lFRtOWqB">接取任务</span><span data-page-node-id="D6DZoEKNS74Fs6UHEelBX7">→</span><span data-page-node-id="qSUgJ3xCTFTwL40ZXO9Yek">完成目标</span><span data-page-node-id="4v8gVglrE4u2buebouKVEl">→</span><span data-page-node-id="KeHHq9gJ3SvZOix4xAYxZP">领取报酬</span></div>
+                <div data-page-node-id="qgxbFzFl4sqN18c8yEiAsn" class="future-subnote">新手教程将基于任务系统实现</div>
+              </article>
+
+              <article data-page-node-id="tkO6h3fwEgVszqIHsCW9Uj" class="future-card paper-card reveal delay-1">
+                <div data-page-node-id="1NiGpZ2ITYGjzsgpXNfw1b" class="future-card-top">
+                  <span data-page-node-id="SIPgxN3plSmPYjWxVT5oTv" class="icon-box amber"><svg data-page-node-id="ZqzaHMrg0Zcm0iX5xv4VQi" class="icon" viewBox="0 0 24 24"><path data-page-node-id="XsGAiZYYFqqNCqOVTev2Ba" d="M6 3h9l3 3v15H6zM15 3v4h4M9 12h6M9 16h4"></path></svg></span>
+                  <span data-page-node-id="MGBD008Iyp5Tc65LClhvF5" class="card-index">03</span>
+                </div>
+                <h3 data-page-node-id="VdE37cRxC1qECihGYtFcBE">考试系统</h3>
+                <p data-page-node-id="tzqfnUdE7eSrXIxYtM9feJ">学校怎能没有考试？考试系统即将上线，不只会考你分数，也会成为提升各项数值的重要机会——让成绩与老师好感更有盼头。</p>
+                <div data-page-node-id="ocRYK1KhvPVnJVDu8Gua1g" class="future-quote">“这将会是提升你的各项数值最好的时候！”</div>
+              </article>
+
+              <article data-page-node-id="esILZVU4b800S4do59tHQ0" class="future-card paper-card reveal delay-2">
+                <div data-page-node-id="ACn5Vpaw9p2ZKG9cvslcfi" class="future-card-top">
+                  <span data-page-node-id="zpWxuisdf1LAB4OHRyQ6MR" class="icon-box red"><svg data-page-node-id="ag2jkXCneP82TQmDGUT2U7" class="icon" viewBox="0 0 24 24"><path data-page-node-id="tkoELWjZGvNZHqW9Tv1gCS" d="M4 20h5v-4h5v-4h5V4M14 4h5v5"></path></svg></span>
+                  <span data-page-node-id="WOt1H75CWAJ2PCGpHtwr5I" class="card-index">04</span>
+                </div>
+                <h3 data-page-node-id="uL3zZXEcb3ggHDCDzTOGVD">职位晋升路径</h3>
+                <p data-page-node-id="iIXEFBWpv6JGXL4ScYEy41">可以从组长开始，一步一个脚印往上走，逐步晋升到班级最高位置——大班长。职位不只是头衔，也对应着更高的权限与更大的考验。</p>
+                <div data-page-node-id="X3dDAqeVUwNaXM8GAXtspj" class="ladder-mini" aria-label="晋升路线示意"><b data-page-node-id="uEi5xecrVpKBPuqgaHITwr">组长</b><i data-page-node-id="hX2fBFV5bOEJ2jqda0YCg7">→</i><b data-page-node-id="1akxFsUctrBwWctqrBxYHx">班委</b><i data-page-node-id="d6VDI1Qe0iVUkNuKPatbjt">→</i><b data-page-node-id="7OZXuvXpkwHkwgtdsx3Aht">课代表</b><i data-page-node-id="UzW1wqRS7zEB5xHZ5caWeM">→</i><b data-page-node-id="pjzqr8qZXgXzIjW3FlDAbG">副班长</b><i data-page-node-id="IOpaa0qwZw972ZlP3iCECE">→</i><b data-page-node-id="Rea3rxLcYFauYxLQxGnafl">大班长</b></div>
+              </article>
+            </div>
+
+            <p data-page-node-id="25Pw5gURxDsx4JFqgIKQZG" class="future-disclaimer">* 以上为当前规划的下一步开发重点，尚未作为完整功能实装到 Alpha0.9；具体上线顺序与细节以正式版本更新为准。</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <footer data-page-node-id="xZKz0YIHNo5g4afr5MZGXM" class="site-footer">
+    <div data-page-node-id="tlr1D9hwTxMvzxLhpNnJRa" class="container footer-inner">
+      <div data-page-node-id="XYLVKid3oDDfLVhuWRlc6q" class="footer-brand">
+        <div data-page-node-id="N5BrA6Fk1sBcJbZGJyI5D7" class="footer-logo-badge">
+          <span data-page-node-id="jCFA8N4rWIptYVD20c3xss" class="logo-crop logo-footer"><img data-page-node-id="qEbK3LuaFUjtFkBIBdmEgF" src="assets/logo.svg" alt="班干部模拟器 Logo"></span>
+        </div>
+        <p data-page-node-id="jVi3HDCNj2MEZZCSwgP3ZE">每个选择都有代价，你只能选择失去什么。</p>
+      </div>
+      <div data-page-node-id="3YMzM8tQHsnoBwGHuuTSYJ" class="footer-links">
+        <a data-page-node-id="aYWZW6P6QE0um24HKvIk8w" href="#philosophy">玩法精髓</a>
+        <a data-page-node-id="R2kdQ317i23Mw2qD3hgTE6" href="#choices">两难抉择</a>
+        <a data-page-node-id="KM9oLkAZfau1i9JPPnYbvA" href="#battle">立场对决</a>
+        <a data-page-node-id="Tbr5mYh0XhU3sbEOJiPRno" href="#progress">开发进度</a><a data-page-node-id="C0lVs76Ws4hGtwC7KsnJXE" href="#future">未来规划</a>
+      </div>
+      <div data-page-node-id="TMzg4K9Z6Urh4bAbSsO6Rh" class="footer-note">
+        <b data-page-node-id="VGRkOpq2wZDeVOcXmt7gtU">Made by Deng1234 · Made with Godot</b>
+        <span data-page-node-id="nIeUCHAEseBAzcr59ifO9z">游戏处于 Alpha 阶段，目前正在开发，非正式版效果 · 核心代码非商业许可</span>
+      </div>
+    </div>
+    <div data-page-node-id="43zOzAAiIiy6ZOsDAAvv2i" class="container footer-bottom">
+      <span data-page-node-id="bqLqH55xz9FtOSjoN2u225">班干部模拟器</span>
+      <a data-page-node-id="naGNZArobDH4QGJslHTc2Z" href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <div data-page-node-id="eBY0HgK0vqSHe8TF7DtVVL" class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script data-page-node-id="6Qa2AAyO5XRzBFYFPpmo5Y" src="script.js"></script>
+
+
+</body></html>
