@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="班干部模拟器历史版本列表：包含目前最新版本与已归档的 0.6.1.1 Windows 版本下载入口。">
+  <meta name="theme-color" content="#F7F2E8">
+  <title>历史版本 · 班干部模拟器</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="play-page history-page">
+  <a class="skip-link" href="#version-list">跳到版本列表</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="返回班干部模拟器首页">
+        <span class="logo-crop logo-nav"><img src="assets/logo.svg" alt="班干部模拟器 Logo"></span>
+      </a>
+      <div class="nav-actions">
+        <span class="version-badge"><span class="pulse-dot"></span>Alpha0.9</span>
+        <a class="btn btn-secondary btn-sm back-home-btn" href="play.html">← 返回游玩页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="play-main history-main" id="version-list">
+    <div class="play-hero-bg" aria-hidden="true"></div>
+    <div class="container history-container">
+      <div class="history-heading reveal">
+        <div class="eyebrow"><span class="red-pencil-dot"></span>ARCHIVE · 版本归档列表</div>
+        <h1>历史版本</h1>
+        <p>这里按版本整理 Windows 安装包入口（包括目前最新版本）。平时游玩推荐最新版；需要旧版时，也可以在下面直接取包。</p>
+        <div class="play-breadcrumb"><a href="index.html">班干部模拟器</a><span>/</span><a href="play.html">游玩游戏</a><span>/</span><b>历史版本</b></div>
+      </div>
+
+      <div class="version-list" role="list" aria-label="游戏版本下载列表">
+        <article class="version-row paper-card is-latest reveal" role="listitem">
+          <div class="version-badge-col">
+            <span class="version-num latest">Alpha0.9</span>
+            <span class="version-status latest-status"><i class="dot green"></i>当前最新版本</span>
+          </div>
+          <div class="version-info">
+            <div class="version-title-row"><h2>最新版本 · Windows 电脑端</h2><span class="platform-mini-tag">网盘下载</span></div>
+            <p>当前最新的 Windows 安装包，已同步到游玩页的「电脑端」入口。解压密码保持不变，仍为 <strong>DENG</strong>。</p>
+            <a class="other-platform-link" href="play.html">想玩网页版或创游特供版？回游玩页看看 →</a>
+          </div>
+          <div class="version-action-col">
+            <a class="version-download-btn btn-primary-style" href="https://deng1234.lanzoue.com/iPj3W4lgs9ed" target="_blank" rel="noopener noreferrer">
+              <span>下载最新版</span><span class="arrow">↗</span>
+            </a>
+            <p class="version-pwd">密码：<strong>DENG</strong><button type="button" class="copy-password-btn" data-copy="DENG" aria-label="复制网盘密码 DENG">复制密码</button></p>
+          </div>
+        </article>
+
+        <article class="version-row paper-card is-archive reveal delay-1" role="listitem">
+          <div class="version-badge-col">
+            <span class="version-num">0.6.1.1</span>
+            <span class="version-status archive-status">历史版本</span>
+          </div>
+          <div class="version-info">
+            <div class="version-title-row"><h2>归档版本 · Windows 旧版安装包</h2><span class="platform-mini-tag archive-tag">已归档</span></div>
+            <p>原先游玩页上的旧 Windows 下载入口已归入 <strong>0.6.1.1</strong> 版本，链接与密码都保持原样。</p>
+          </div>
+          <div class="version-action-col">
+            <a class="version-download-btn btn-archive-style" href="https://deng1234.lanzoue.com/iMlwx4j57xgf" target="_blank" rel="noopener noreferrer">
+              <span>下载 0.6.1.1</span><span class="arrow">↗</span>
+            </a>
+            <p class="version-pwd">密码：<strong>DENG</strong><button type="button" class="copy-password-btn" data-copy="DENG" aria-label="复制 0.6.1.1 网盘密码 DENG">复制密码</button></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="history-bottom-note reveal">
+        <span>温馨提示：切换不同版本游玩前，建议先在游戏暂停菜单里「导出存档码」备份进度。</span>
+        <a class="btn btn-ghost btn-sm" href="play.html">回到最新版本游玩入口</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer play-footer">
+    <div class="container footer-bottom footer-bottom-top">
+      <span>班干部模拟器</span>
+      <div class="footer-two-links"><a href="history.html">历史版本</a><a href="index.html">返回首页 →</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="play.js"></script>
+</body>
+</html>

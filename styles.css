@@ -4336,3 +4336,331 @@ em.down {
     gap: 4px;
   }
 }
+
+/* 下载页历史版本入口与「历史版本」列表页 */
+.history-banner {
+  margin-top: 24px;
+  padding: 22px 26px;
+  border-radius: 20px;
+  border-color: rgba(62, 116, 214, 0.38);
+  background: linear-gradient(135deg, #fffdf8, #f2f6fd);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.history-banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-banner-text strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.history-banner-text span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.history-banner-text b {
+  color: var(--blue);
+}
+
+.history-banner .btn-primary .icon {
+  stroke: currentColor;
+}
+
+.history-main {
+  padding-bottom: 100px;
+}
+
+.history-container {
+  position: relative;
+  max-width: 1120px;
+}
+
+.history-heading {
+  max-width: 820px;
+  margin-bottom: 38px;
+}
+
+.history-heading h1 {
+  font-size: clamp(40px, 5vw, 62px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin-bottom: 16px;
+}
+
+.history-heading p {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.history-heading .play-breadcrumb a:not(:first-child),
+.history-heading .play-breadcrumb a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.version-list {
+  display: grid;
+  gap: 20px;
+}
+
+.version-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 240px;
+  align-items: center;
+  gap: 26px;
+  padding: 28px 30px;
+  border-radius: 24px;
+}
+
+.version-row.is-latest {
+  border-color: rgba(62, 116, 214, 0.55);
+  background: linear-gradient(135deg, #fffdf8 0%, #f5f8ff 100%);
+}
+
+.version-row.is-archive {
+  background: var(--paper);
+}
+
+.version-badge-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.version-num {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.version-num.latest {
+  color: var(--blue);
+  font-size: 34px;
+}
+
+.version-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.latest-status {
+  background: var(--green-soft);
+  color: #356e51;
+}
+
+.archive-status {
+  background: var(--amber-soft);
+  color: #8b6015;
+}
+
+.version-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.version-info h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.platform-mini-tag {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.platform-mini-tag.archive-tag {
+  background: var(--paper-warm);
+  color: var(--muted);
+}
+
+.version-info p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.version-info p strong {
+  color: var(--ink);
+}
+
+.other-platform-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.other-platform-link:hover {
+  text-decoration: underline;
+}
+
+.version-action-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.version-download-btn {
+  min-height: 56px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.version-download-btn:hover {
+  transform: translateY(-2px);
+}
+
+.version-download-btn.btn-primary-style {
+  background: linear-gradient(135deg, #3e74d6, #2f5db8);
+  border-color: #2f5db8;
+  color: #fffdf8;
+  box-shadow: 0 8px 18px rgba(47, 93, 184, 0.2);
+}
+
+.version-download-btn.btn-archive-style {
+  background: var(--paper-warm);
+  border-color: var(--line-dark);
+  color: var(--ink);
+}
+
+.version-download-btn.btn-archive-style:hover {
+  border-color: var(--amber);
+  background: #fbf3df;
+}
+
+.version-download-btn .arrow {
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.version-pwd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.version-pwd strong {
+  font-family: Consolas, monospace;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.history-bottom-note {
+  margin-top: 24px;
+  padding: 18px 24px;
+  border: 1px dashed var(--line-dark);
+  border-radius: 16px;
+  background: rgba(255, 253, 248, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-two-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 960px) {
+  .version-row {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .version-action-col {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .version-download-btn {
+    min-width: 220px;
+    flex: 1;
+  }
+}
+
+@media (max-width: 620px) {
+  .version-row {
+    grid-template-columns: 1fr;
+    padding: 22px 20px;
+    gap: 16px;
+  }
+
+  .version-badge-col {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .version-num,
+  .version-num.latest {
+    font-size: 28px;
+  }
+
+  .version-action-col {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .version-download-btn {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .history-banner {
+    padding: 20px;
+  }
+
+  .history-banner .btn {
+    width: 100%;
+  }
+}
