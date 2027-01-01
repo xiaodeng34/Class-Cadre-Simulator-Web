@@ -4664,3 +4664,10 @@ em.down {
     width: 100%;
   }
 }
+
+.save-warning-box { margin-top:24px; padding:22px 26px; border:3px solid #C65353; border-radius:18px; background:#FDEBE8; box-shadow:0 10px 24px rgba(198,83,83,.16); display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.save-warning-icon { width:46px; height:46px; border-radius:50%; background:#C65353; color:#fff; font-size:28px; font-weight:800; display:grid; place-items:center; flex-shrink:0; }
+.save-warning-body { flex:1; min-width:260px; }
+.save-warning-body > strong { display:block; color:#B32626; font-size:21px; margin-bottom:6px; }
+.save-warning-body p { margin:0; color:#7A2020; font-size:14px; line-height:1.7; }
+.save-warning-body p strong { color:#A81E1E; background:#F8D2D0; padding:0 4px; border-radius:4px; }
